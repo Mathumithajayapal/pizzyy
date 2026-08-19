@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitez | Pizza & Fast Food Delivery</title>
+         <link rel="icon" type="image/jpeg" href="image/pizza.jpg">  
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+
+    <style>
+        /* ===== ROOT VARIABLES ===== */
+        :root {
+            --brand-primary: #E53935;
+            --brand-secondary: #FFC107;
+            --footer-bg: #1f2937;
+            --dark-bg: #0f172a;
+            --dark-card: #1e293b;
+        }
+
+        /* ===== RESET & BASE ===== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: white;
+            color: #111827;
+            transition: 0.3s;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        body.dark {
+            background-color: var(--dark-bg);
+            color: #f3f4f6;
+        }
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ===== HEADER / NAVBAR (EXACT FROM REFERENCE) ===== */
+        .header-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #f3f4f6;
+        }
+        .dark .header-nav {
+            background: rgba(15, 23, 42, 0.95);
+            border-bottom: 1px solid #1e293b;
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 70px;
+        }
+        .nav-section {
+            display: flex;
+            align-items: center;
+        }
+        .desktop-menu {
+            display: none;
+            gap: 20px;
+            font-weight: 500;
+        }
+        @media (min-width: 1024px) {
+            .desktop-menu {
+                display: flex;
+            }
+        }
+        .nav-controls {
+            display: none;
+            align-items: center;
+            gap: 15px;
+        }
+        @media (min-width: 1024px) {
+            .nav-controls {
+                display: flex;
+            }
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--brand-primary);
+        }
+        .logo i {
+            color: #FFC107;
+        }
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.1);
+            z-index: 1;
+            border-radius: 8px;
+            top: 100%;
+            left: 0;
+            overflow: hidden;
+            padding: 5px 0;
+            border: 1px solid #f3f4f6;
+        }
+        .dark .dropdown-content {
+            background-color: var(--dark-card);
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.5);
+            border-color: #1e293b;
+        }
+        .dropdown-content a {
+            color: #111827;
+            padding: 10px 16px;
+            text-decoration: none;
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .dark .dropdown-content a {
+            color: #f3f4f6;
+        }
+        .dropdown-content a:hover {
+            background-color: #f9fafb;
+            color: var(--brand-primary);
+        }
+        .dark .dropdown-content a:hover {
+            background-color: #334155;
+        }
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        .dropdown>a {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* ===== MOBILE NAV DRAWER ===== */
+        .mobile-nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1001;
+            display: none;
+        }
+        .mobile-nav-drawer {
+            position: fixed;
+            top: 0;
+            right: -320px;
+            width: 300px;
+            height: 100%;
+            background: white;
+            z-index: 1002;
+            transition: 0.3s;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .dark .mobile-nav-drawer {
+            background: var(--dark-bg);
+        }
+        .mobile-nav-overlay.open {
+            display: block;
+        }
+        .mobile-nav-drawer.open {
+            right: 0;
+        }
+        .mobile-btn {
+            display: block;
+            font-size: 1.5rem;
+            color: var(--brand-primary);
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        @media (min-width: 1024px) {
+            .mobile-btn {
+                display: none;
+            }
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn-primary {
+            padding: 10px 20px;
+            background: var(--brand-primary);
+            color: #fff;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-primary:hover {
+            opacity: 0.85;
+        }
+        .btn-ghost {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #f3f4f6;
+            border: none;
+            cursor: pointer;
+        }
+        .dark .btn-ghost {
+            background: #1e293b;
+            color: white;
+        }
+        .hero-outline-btn {
+            padding: 12px 28px;
+            border: 2px solid #fff;
+            border-radius: 40px;
+            color: #fff;
+            font-weight: 600;
+            transition: .3s;
+            display: inline-block;
+        }
+        .hero-outline-btn:hover {
+            background: #fff;
+            color: #E53935;
+        }
+
+        /* ===== SECTION 1: HERO (80 lines) ===== */
+        .hero {
+            height: 100vh;
+            background: url("image/pizza (5).jpg") center/cover;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px;
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, .65);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            color: #fff;
+        }
+        .hero-tag {
+            display: inline-block;
+            background: #FFC107;
+            color: #111;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+        .hero h1 span {
+            color: #FFC107;
+        }
+        .hero p{
+    margin-bottom:30px;
+}
+
+.hero-buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+.hero-buttons .btn-primary {
+    padding: 12px 28px;
+    border: 2px solid var(--brand-primary);
+    font-size: 1rem;
+}
+
+.hero-stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+    margin-top:0;
+}
+        .hero-stats h2 {
+            font-size: 2rem;
+            color: #FFC107;
+        }
+        .hero-stats span {
+            font-size: .95rem;
+        }
+        @media(max-width:768px) {
+            .hero {
+                height: auto;
+                padding: 170px 20px 90px;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== SECTION 2: CATEGORIES (80 lines) ===== */
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 90px 20px;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 50px;
+        }
+        .dark .section-subtitle {
+            color: #a0aebb;
+        }
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+        }
+        .category-card {
+            background: #fff;
+            padding: 40px 30px;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+            transition: .35s;
+            min-height: 380px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .dark .category-card {
+            background: var(--dark-card);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+        }
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, .15);
+        }
+      .category-card img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+        .category-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+        }
+        .category-card p {
+            font-size: 1rem;
+            color: #777;
+        }
+        .dark .category-card p {
+            color: #a0aebb;
+        }
+
+        /* ===== SECTION 3: FEATURED MENU (80 lines) ===== */
+        .featured-menu {
+            background: #fff8f3;
+        }
+        .dark .featured-menu {
+            background: var(--dark-bg);
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        .menu-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+            transition: 0.3s;
+        }
+        .dark .menu-card {
+            background: var(--dark-card);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+        }
+        .menu-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, .15);
+        }
+        .menu-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+        .menu-content {
+            padding: 25px;
+        }
+        .menu-content h3 {
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+        .menu-content p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        .dark .menu-content p {
+            color: #a0aebb;
+        }
+        .menu-content span {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #E53935;
+        }
+        .menu-rating {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #FFC107;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+        .menu-rating span {
+            color: #666;
+            font-weight: 400;
+            font-size: 0.85rem;
+        }
+        .dark .menu-rating span {
+            color: #a0aebb;
+        }
+        .menu-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+        }
+        .menu-order-btn {
+            padding: 8px 18px;
+            background: var(--brand-primary);
+            color: #fff;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .menu-order-btn:hover {
+            opacity: 0.8;
+        }
+
+        /* ===== SECTION 4: WHY CHOOSE US (80 lines) ===== */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .why-card {
+            text-align: center;
+            padding: 40px 30px;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+            transition: 0.3s;
+        }
+        .dark .why-card {
+            background: var(--dark-card);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+        }
+        .why-card:hover {
+            transform: translateY(-6px);
+        }
+        .why-card i {
+            font-size: 55px;
+            color: #FFC107;
+            margin-bottom: 20px;
+        }
+        .why-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        .why-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        .dark .why-card p {
+            color: #a0aebb;
+        }
+
+        /* ===== SECTION 5: REVIEWS (80 lines) ===== */
+        .reviews {
+            background: #fff8f3;
+        }
+        .dark .reviews {
+            background: var(--dark-bg);
+        }
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .review-card {
+            background: #fff;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+            transition: 0.3s;
+            position: relative;
+        }
+        .dark .review-card {
+            background: var(--dark-card);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+        }
+        .review-card:hover {
+            transform: translateY(-6px);
+        }
+        .review-card .quote-icon {
+            color: #FFC107;
+            font-size: 2rem;
+            margin-bottom: 12px;
+            opacity: 0.5;
+        }
+        .review-card p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 18px;
+            font-style: italic;
+        }
+        .review-card h4 {
+            color: #FFC107;
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+            font-family: 'Inter', sans-serif;
+        }
+        .review-card .review-author {
+            font-weight: 700;
+            color: var(--brand-primary);
+            font-size: 0.95rem;
+        }
+        .review-card .review-role {
+            font-size: 0.8rem;
+            color: #888;
+        }
+        .dark .review-card .review-role {
+            color: #a0aebb;
+        }
+
+        /* ===== FOOTER (EXACT FROM REFERENCE) ===== */
+        footer {
+            background: var(--footer-bg);
+            color: #a0aebb;
+            padding: 80px 20px;
+            margin-top: auto;
+        }
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        .footer-title {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        .footer-list {
+            list-style: none;
+            font-size: 0.95rem;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .footer-list li a {
+            transition: 0.3s;
+        }
+        .footer-list li a:hover {
+            color: #fff;
+        }
+        .footer-grid .logo {
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+        .footer-grid .logo i {
+            color: #FFC107;
+        }
+        .footer-grid>div:first-child p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+         .footer-social {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.footer-social a {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #374151;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+    font-size: 1rem;
+}
+
+.footer-social a:hover {
+    background: var(--brand-primary);
+    transform: translateY(-4px);
+} 
+  /* ===== ACTIVE NAV LINK ===== */
+.desktop-menu a {
+    position: relative;
+    color: inherit;
+    transition: 0.3s;
+}
+
+.desktop-menu a:hover {
+    color: var(--brand-primary);
+}
+
+.desktop-menu a.active {
+    color: var(--brand-primary);
+    font-weight: 700;
+}
+
+.desktop-menu a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 100%;
+    height: 3px;
+    background: var(--brand-primary);
+    border-radius: 10px;
+}
+.mobile-nav-drawer a.active {
+    color: var(--brand-primary);
+    font-weight: 700;
+    background: rgba(229, 57, 53, 0.1);
+    padding: 10px 14px;
+    border-radius: 8px;
+}
+/* ================================
+   SPECIAL OFFERS BANNER
+================================ */
+
+.offers-banner {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+
+    max-width: 1200px;
+    margin: 70px auto;
+    padding: 55px 65px;
+
+    background: linear-gradient(
+        135deg,
+        var(--brand-primary),
+        #c62828
+    );
+
+    border-radius: 28px;
+    box-shadow: 0 20px 45px rgba(229, 57, 53, 0.25);
+    color: #fff;
+}
+
+.dark .offers-banner {
+    background: var(--dark-bg);
+}
+
+/* Content */
+
+.offers-content {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    max-width: 650px;
+}
+
+.offers-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 16px;
+    margin-bottom: 18px;
+
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50px;
+
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.offers-content h2 {
+    margin: 0 0 15px;
+
+    font-size: 38px;
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+.offers-content p {
+    margin: 0 0 22px;
+
+    max-width: 580px;
+
+    font-size: 16px;
+    line-height: 1.7;
+
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Coupon Code */
+
+.offer-code {
+    display: inline-block;
+
+    padding: 10px 18px;
+    margin-bottom: 25px;
+
+    background: #fff;
+    color: var(--brand-primary);
+
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.offer-code strong {
+    margin-left: 5px;
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+/* Button */
+
+.offers-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 14px 25px;
+
+    background: var(--brand-secondary);
+    color: #1f2937;
+
+    border-radius: 12px;
+
+    font-size: 15px;
+    font-weight: 800;
+
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+.offers-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.offers-btn i {
+    transition: transform 0.3s ease;
+}
+
+.offers-btn:hover i {
+    transform: translateX(5px);
+}
+
+/* Image */
+
+.offers-image {
+    position: relative;
+    z-index: 2;
+
+    width: 360px;
+    height: 260px;
+
+    flex-shrink: 0;
+}
+
+.offers-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 22px;
+
+    border: 5px solid rgba(255, 255, 255, 0.2);
+
+    transform: rotate(2deg);
+
+    transition: transform 0.4s ease;
+}
+
+.offers-banner:hover .offers-image img {
+    transform: rotate(0deg) scale(1.03);
+}
+
+/* Decorative Circles */
+
+.offers-decoration {
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.offers-circle {
+    right: 280px;
+    top: -80px;
+}
+
+.offers-circle-two {
+    right: -70px;
+    bottom: -90px;
+
+    width: 230px;
+    height: 230px;
+}
+
+
+/* ================================
+   TABLET
+================================ */
+
+@media (max-width: 900px) {
+
+    .offers-banner {
+        margin: 50px 25px;
+        padding: 45px 35px;
+        gap: 25px;
+    }
+
+    .offers-content h2 {
+        font-size: 30px;
+    }
+
+    .offers-image {
+        width: 280px;
+        height: 220px;
+    }
+}
+
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 700px) {
+
+    .offers-banner {
+        flex-direction: column;
+        align-items: stretch;
+
+        margin: 40px 16px;
+        padding: 35px 25px;
+
+        border-radius: 22px;
+    }
+
+    .offers-content {
+        max-width: 100%;
+    }
+
+    .offers-content h2 {
+        font-size: 27px;
+    }
+
+    .offers-content p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .offers-image {
+        width: 100%;
+        height: 220px;
+    }
+
+    .offers-image img {
+        transform: rotate(0);
+    }
+
+    .offers-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+
+/* ================================
+   SMALL MOBILE
+================================ */
+
+@media (max-width: 400px) {
+
+    .offers-banner {
+        padding: 28px 20px;
+    }
+
+    .offers-content h2 {
+        font-size: 24px;
+    }
+
+    .offers-image {
+        height: 190px;
+    }
+
+    .offer-code {
+        font-size: 13px;
+    }
+}
+     /* ===== BUTTONS ===== */
+        .btn-primary {
+            padding: 12px 28px;
+            background: var(--brand-primary);
+            color: #fff;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-block;
+            border: 2px solid var(--brand-primary);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-primary:hover {
+            opacity: 0.85;
+        }
+        .btn-ghost {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #f3f4f6;
+            border: none;
+            cursor: pointer;
+        }
+        .dark .btn-ghost {
+            background: #1e293b;
+            color: white;
+        }
+        .hero-outline-btn {
+            padding: 12px 28px;
+            border: 2px solid #fff;
+            border-radius: 40px;
+            color: #fff;
+            font-weight: 600;
+            transition: .3s;
+            display: inline-block;
+        }
+        .hero-outline-btn:hover {
+            background: #fff;
+            color: #E53935;
+        }
+        .offer-btn {
+            padding: 10px 24px;
+            background: var(--brand-secondary);
+            color: #111;
+            border-radius: 30px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-block;
+        }
+        .offer-btn:hover {
+            background: #e6a800;
+            transform: scale(1.03);
+        }
+        .offer-outline-btn {
+            padding: 10px 24px;
+            border: 2px solid var(--brand-primary);
+            color: var(--brand-primary);
+            border-radius: 30px;
+            font-weight: 600;
+            background: transparent;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-block;
+        }
+        .offer-outline-btn:hover {
+            background: var(--brand-primary);
+            color: #fff;
+        }
+        
+    </style>
+</head>
+
+<body>
+
+    <!-- ========================================================= -->
+    <!-- HEADER / NAVBAR – EXACT FROM REFERENCE                     -->
+    <!-- ========================================================= -->
+    <header class="header-nav">
+        <nav class="nav-container">
+            <a href="index.html" class="logo"><i class="fas fa-pizza-slice"></i> Bitez</a>
+
+            <div class="desktop-menu">
+                <div class="dropdown">
+                    <a href="#">Home <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <div class="dropdown-content">
+                        <a href="index.html">Home 1</a>
+                        <a href="home2.html">Home 2</a>
+                    </div>
+                </div>
+                <a href="about.html">About</a>
+                <a href="menu.html">Menu</a>
+                <a href="services.html">Services</a>
+                <a href="offers.html">Offers</a>
+                <a href="faq.html">FAQ</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="nav-controls">
+                <button id="themeToggle" class="btn-ghost"><i class="fas fa-moon"></i></button>
+                <button id="rtlToggle" class="btn-ghost" style="font-weight: bold; font-size: 0.7rem;">RTL</button>
+                <a href="signin.html" class="btn-primary">LOG IN</a>
+            </div>
+
+            <button class="mobile-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+        </nav>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-nav-overlay" id="navOverlay"></div>
+    <div class="mobile-nav-drawer" id="mobileDrawer">
+        <button id="closeDrawer" style="background:none; border:none; font-size:1.5rem; align-self:flex-end;">✕</button>
+        <a href="index.html" style="font-weight:600;" class="active">Home1</a>
+        <a href="home2.html" style="font-weight:600;">Home2</a>
+        <a href="about.html">About</a>
+        <a href="menu.html">Menu</a>
+        <a href="services.html">Services</a>
+         <a href="offers.html">Offers</a>
+
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <div style="margin-top: auto; border-top: 1px solid #e5e7eb; padding-top: 20px; display: flex; flex-direction: column; gap: 15px;">
+            <button id="mobileThemeToggle" style="padding: 10px; background: #f3f4f6; color: #111827; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">Toggle Theme</button>
+            <button id="mobileRtlToggle" style="padding: 10px; background: #f3f4f6; color: #111827; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">Toggle RTL</button>
+            <a href="signin.html" class="btn-primary" style="text-align: center;">LOG IN</a>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: HERO BANNER (80 lines)                         -->
+    <!-- ========================================================= -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-tag"> Fresh • Hot • Delicious</span>
+            <h1>Every Bite <span>Made Fresh</span><br>Every Slice Worth Sharing</h1>
+            <p>
+                Discover handcrafted pizzas, juicy burgers, crispy fries, and
+                refreshing drinks made with premium ingredients 
+            </p>
+            <div class="hero-buttons">
+                <a href="menu.html" class="btn-primary">Explore Menu</a>
+                <a href="offers.html" class="hero-outline-btn">Today's Offers</a>
+            </div>
+            <div class="hero-stats">
+                <div>
+                    <h2>50K+</h2>
+                    <span>Happy Customers</span>
+                </div>
+                <div>
+                    <h2>120+</h2>
+                    <span>Menu Items</span>
+                </div>
+                <div>
+                    <h2>24/7</h2>
+                    <span>Fast Delivery</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: POPULAR CATEGORIES (80 lines)                  -->
+    <!-- ========================================================= -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Popular Categories</h2>
+            <p class="section-subtitle">
+                Explore our most loved food categories made with fresh ingredients.
+            </p>
+            <div class="category-grid">
+                <div class="category-card">
+                    <img src="image/pizza (2).jpg" alt="Pizza">
+                    <h3>Pizza</h3>
+                    <p>25+ Varieties • Classic & Specialty</p>
+                </div>
+                <div class="category-card">
+                    <img src="image/variets (20).jpg" alt="Burger">
+                    <h3>Burger</h3>
+                    <p>15+ Varieties • Juicy & Grilled</p>
+                </div>
+                <div class="category-card">
+                    <img src="image/variets (9).jpg" alt="French Fries">
+                    <h3>French Fries</h3>
+                    <p>10+ Flavors • Crispy & Golden</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers Banner -->
+<section class="offers-banner">
+    <div class="offers-content">
+        <span class="offers-badge">
+            <i class="fas fa-fire"></i> Limited Time Offer
+        </span>
+
+        <h2>🔥 Get 20% OFF Your Favorite Bites!</h2>
+
+        <p>
+            Craving something delicious? Order your favorite pizza,
+            burger, or fries today and enjoy an amazing discount.
+        </p>
+
+        <div class="offer-code">
+            Use Code: <strong>BITE20</strong>
+        </div>
+
+        <a href="menu.html" class="offers-btn">
+            Order Now <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <div class="offers-image">
+        <img src="image\variets (18).jpg" alt="Special Pizza Offer">
+    </div>
+
+    <div class="offers-decoration offers-circle"></div>
+    <div class="offers-decoration offers-circle-two"></div>
+</section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: FEATURED MENU (80 lines)                       -->
+    <!-- ========================================================= -->
+    <section class="featured-menu">
+        <div class="container">
+            <h2 class="section-title">Featured Menu</h2>
+            <p class="section-subtitle">Our chef's special picks you'll love.</p>
+            <div class="menu-grid">
+
+                <div class="menu-card">
+                    <img src="image/variets (6).jpg" alt="Pepperoni Pizza">
+                    <div class="menu-content">
+                        <h3>Pepperoni Pizza</h3>
+                        <div class="menu-rating">
+                            ★★★★★ <span>(4.9 • 240 reviews)</span>
+                        </div>
+                        <p>Loaded with mozzarella, pepperoni & Italian herbs.</p>
+                        <div class="menu-footer">
+                            <span>$14.99</span>
+                            <button class="menu-order-btn">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <img src="image/variets (11).jpg" alt="Chicken Burger">
+                    <div class="menu-content">
+                        <h3>Chicken Burger</h3>
+                        <div class="menu-rating">
+                            ★★★★★ <span>(4.8 • 190 reviews)</span>
+                        </div>
+                        <p>Crispy chicken fillet with fresh lettuce & garlic sauce.</p>
+                        <div class="menu-footer">
+                            <span>$10.99</span>
+                            <button class="menu-order-btn">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <img src="image/variets (8).jpg" alt="Italian Pasta">
+                    <div class="menu-content">
+                        <h3>Italian Pasta</h3>
+                        <div class="menu-rating">
+                            ★★★★★ <span>(4.7 • 135 reviews)</span>
+                        </div>
+                        <p>Creamy white sauce pasta with mushrooms & herbs.</p>
+                        <div class="menu-footer">
+                            <span>$12.99</span>
+                            <button class="menu-order-btn">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4: WHY CHOOSE US (80 lines)                       -->
+    <!-- ========================================================= -->
+    <section class="why-us">
+        <div class="container">
+            <h2 class="section-title">Why Choose Bitez?</h2>
+            <p class="section-subtitle">We make every meal memorable with quality and care.</p>
+            <div class="why-grid">
+                <div class="why-card">
+                    <i class="fas fa-pizza-slice"></i>
+                    <h3>Fresh Ingredients</h3>
+                    <p>Premium quality ingredients sourced daily from local farms and trusted suppliers.</p>
+                </div>
+                <div class="why-card">
+                    <i class="fas fa-shipping-fast"></i>
+                    <h3>Fast Delivery</h3>
+                    <p>Hot & fresh food delivered to your doorstep in 30 minutes or less, every time.</p>
+                </div>
+                <div class="why-card">
+                    <i class="fas fa-award"></i>
+                    <h3>Best Quality</h3>
+                    <p>Trusted by thousands of happy customers for our consistent taste and hygiene.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5: CUSTOMER REVIEWS (80 lines)                    -->
+    <!-- ========================================================= -->
+    <section class="reviews">
+        <div class="container">
+            <h2 class="section-title">Happy Customers</h2>
+            <p class="section-subtitle">Real feedback from real food lovers.</p>
+            <div class="review-grid">
+                <div class="review-card">
+                    <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                    <p>"Best pizza I've ever tasted. Super delicious and the delivery was lightning fast!"</p>
+                    <h4>★★★★★</h4>
+                    <div class="review-author">John Smith</div>
+                    <div class="review-role">Regular Customer</div>
+                </div>
+                <div class="review-card">
+                    <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                    <p>"Amazing burgers and fries. The quality never disappoints. Highly recommend!"</p>
+                    <h4>★★★★★</h4>
+                    <div class="review-author">Sarah Johnson</div>
+                    <div class="review-role">Food Blogger</div>
+                </div>
+                <div class="review-card">
+                    <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                    <p>"Excellent taste with affordable prices. My go-to place for pizza every weekend."</p>
+                    <h4>★★★★★</h4>
+                    <div class="review-author">Michael Chen</div>
+                    <div class="review-role">Loyal Customer</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- FOOTER – EXACT FROM REFERENCE                             -->
+    <!-- ========================================================= -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <a href="index.html" class="logo"><i class="fas fa-pizza-slice"></i> Bitez</a>
+                <p style="font-size: 0.9rem; line-height: 1.6;">From oven-fresh pizzas to delicious fast food favorites, we prepare every meal with quality ingredients, bold flavors, and exceptional care.</p>
+            </div>
+            <div>
+                <h4 class="footer-title">Quick Links</h4>
+                <ul class="footer-list">
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">menu</a></li>
+                    <li><a href="#">offers</a></li>
+                </ul>
+            </div>
+                        <div>
+                <h4 class="footer-title">Store Location</h4>
+                <ul class="footer-list">
+                    <li>Chennai,TamilNadu</li>
+                    <h4>Address</h4>
+                    <p>123, Anna Salai, Chennai, Tamil Nadu - 600002</p>                    
+                </ul>
+              
+            </div>
+            <div>
+                <h4 class="footer-title">Contact</h4>
+                <ul class="footer-list">
+                    <li><i class="fas fa-phone"></i> +1 234 567 890</li>
+                    <li><i class="fas fa-envelope"></i> hello@eventcater.com</li>
+                </ul>
+                <div class="footer-social">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 40px; font-size: 0.8rem; border-top: 1px solid #2d3e50; padding-top: 20px;">
+            © 2026 EventCater. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- SCRIPTS                                                   -->
+    <!-- ========================================================= -->
+    <script>
+        // Toggle Theme
+        const toggleTheme = () => {
+            document.body.classList.toggle('dark');
+        };
+        document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+        document.getElementById('mobileThemeToggle').addEventListener('click', toggleTheme);
+
+        // Toggle RTL
+        const toggleRTL = () => {
+            document.documentElement.dir = document.documentElement.dir === 'rtl' ? 'ltr' : 'rtl';
+        };
+        document.getElementById('rtlToggle').addEventListener('click', toggleRTL);
+        document.getElementById('mobileRtlToggle').addEventListener('click', toggleRTL);
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('mobileMenuBtn');
+        const closeBtn = document.getElementById('closeDrawer');
+        const drawer = document.getElementById('mobileDrawer');
+        const overlay = document.getElementById('navOverlay');
+
+        menuBtn.addEventListener('click', () => {
+            drawer.classList.add('open');
+            overlay.classList.add('open');
+        });
+
+        const closeMenu = () => {
+            drawer.classList.remove('open');
+            overlay.classList.remove('open');
+        };
+
+        closeBtn.addEventListener('click', closeMenu);
+        overlay.addEventListener('click', closeMenu);
+    </script>
+
+</body>
+
+</html>
